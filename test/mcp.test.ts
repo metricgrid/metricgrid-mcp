@@ -165,3 +165,38 @@ describe("MetricGrid Apify Client & Mocked MCP Invocation", () => {
     ).rejects.toThrow(/HTTP 401/);
   });
 });
+
+describe("MetricGrid MCP Resources & Workflow Prompts", () => {
+  it("exposes metricgrid://catalog resource and 5 workflow prompts", async () => {
+    const server = createMetricGridServer({ token: "test-token" });
+    const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+    const client = new Client({ name: "test-client", version: "1.0.0" });
+    await Promise.all([server.connect(serverTransport), client.connect(clientTransport)]);
+
+    const { resources } = await client.listResources();
+    expect(resources.map((r) => r.uri)).toContain("metricgrid://catalog");
+
+    const catalogRes = await client.readResource({ uri: "metricgrid://catalog" });
+    const catalogJson = JSON.parse((catalogRes.contents[0] as { text: string }).text);
+    expect(catalogJson.tools).toHaveLength(5);
+    expect(catalogJson.startFeeUsd).toBe(0);
+
+    const { prompts } = await client.listPrompts();
+    expect(prompts.map((p) => p.name).sort()).toEqual([
+      "find_eu_uk_tenders",
+      "find_federal_contracts",
+      "find_funded_startups",
+      "screen_uk_company",
+      "vet_us_carrier",
+    ]);
+
+    const promptRes = await client.getPrompt({
+      name: "vet_us_carrier",
+      arguments: { dotNumber: "2845120" },
+    });
+    expect((promptRes.messages[0].content as { text: string }).text).toContain("2845120");
+
+    await client.close();
+    await server.close();
+  });
+});
