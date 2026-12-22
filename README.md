@@ -4,7 +4,7 @@
 [![Open Live Catalog & Guides](https://img.shields.io/badge/Live_Catalog_%26_Guides-metricgrid.github.io-1e293b?style=for-the-badge)](https://metricgrid.github.io/)
 [![View 5 Paid Actors on Apify](https://img.shields.io/badge/5_Paid_Actors-Apify_Store-334155?style=for-the-badge)](https://apify.com/metricgrid)
 
-![License: MIT](https://img.shields.io/badge/License-MIT-0f766e) ![Pay-Per-Event](https://img.shields.io/badge/Apify_Actors-$2.50–$4.00%2F1k-111827) ![Zero Gov API Keys](https://img.shields.io/badge/Gov_API_Keys-None_Required-0369a1)
+[![npm version](https://img.shields.io/npm/v/@metricgrid/mcp-server?color=0f766e)](https://www.npmjs.com/package/@metricgrid/mcp-server) [![npm downloads](https://img.shields.io/npm/dm/@metricgrid/mcp-server?color=0f766e)](https://www.npmjs.com/package/@metricgrid/mcp-server) [![CI](https://github.com/metricgrid/metricgrid-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/metricgrid/metricgrid-mcp/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/License-MIT-0f766e) ![Pay-Per-Event](https://img.shields.io/badge/Apify_Actors-$2.50–$4.00%2F1k-111827) ![Zero Gov API Keys](https://img.shields.io/badge/Gov_API_Keys-None_Required-0369a1)
 
 **MCP server and MIT Agent Skill Packs for MetricGrid v0.2 public-record B2B data pipelines on Apify.**
 
@@ -12,16 +12,7 @@ Query five live government & regulatory data pipelines directly from **Claude De
 
 ## How It Works
 
-```mermaid
-flowchart LR
-    A["AI Agent / IDE<br/>Claude · Cursor · Codex · n8n"] -->|stdio MCP| B["@metricgrid/mcp-server<br/>Free · MIT License"]
-    B -->|Your APIFY_TOKEN<br/>Billed by Apify| C["MetricGrid Paid Actors<br/>Pay-Per-Event · $5/mo free credit"]
-    C --> D1["FMCSA + 2026 MOTUS<br/>$3.00 / 1k"]
-    C --> D2["SEC Form D + D/A<br/>$3.00 / 1k"]
-    C --> D3["SAM.gov + USAspending<br/>$2.50 / 1k"]
-    C --> D4["EU TED + UK Tenders<br/>$4.00 / 1k"]
-    C --> D5["UK Companies House + Gazette<br/>$2.50 / 1k"]
-```
+![How MetricGrid MCP works: AI agent to @metricgrid/mcp-server to 5 paid MetricGrid Actors on Apify](https://raw.githubusercontent.com/metricgrid/metricgrid-mcp/main/assets/architecture.svg)
 
 ## Tools Included
 
