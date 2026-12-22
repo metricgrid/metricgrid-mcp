@@ -1,8 +1,27 @@
 # @metricgrid/mcp-server
 
+[![Get Free $5/mo Apify Token](https://img.shields.io/badge/Get_Free_$5%2Fmo_Apify_Token-Start_Here-0f766e?style=for-the-badge)](https://apify.com/)<!-- AFFILIATE_LINK_PLACEHOLDER: append ?fpr=YOUR_CODE once approved -->
+[![Open Live Catalog & Guides](https://img.shields.io/badge/Live_Catalog_%26_Guides-metricgrid.github.io-1e293b?style=for-the-badge)](https://metricgrid.github.io/)
+[![View 5 Paid Actors on Apify](https://img.shields.io/badge/5_Paid_Actors-Apify_Store-334155?style=for-the-badge)](https://apify.com/metricgrid)
+
+![License: MIT](https://img.shields.io/badge/License-MIT-0f766e) ![Pay-Per-Event](https://img.shields.io/badge/Apify_Actors-$2.50–$4.00%2F1k-111827) ![Zero Gov API Keys](https://img.shields.io/badge/Gov_API_Keys-None_Required-0369a1)
+
 **MCP server and MIT Agent Skill Packs for MetricGrid v0.2 public-record B2B data pipelines on Apify.**
 
 Query five live government & regulatory data pipelines directly from **Claude Desktop, Claude Code, Cursor, Windsurf, or Codex**—with **zero government API keys**, deterministic intent/risk signals, `$0`-on-unchanged stateful `deltaMode`, and flat Clay/n8n output.
+
+## How It Works
+
+```mermaid
+flowchart LR
+    A["AI Agent / IDE<br/>Claude · Cursor · Codex · n8n"] -->|stdio MCP| B["@metricgrid/mcp-server<br/>Free · MIT License"]
+    B -->|Your APIFY_TOKEN<br/>Billed by Apify| C["MetricGrid Paid Actors<br/>Pay-Per-Event · $5/mo free credit"]
+    C --> D1["FMCSA + 2026 MOTUS<br/>$3.00 / 1k"]
+    C --> D2["SEC Form D + D/A<br/>$3.00 / 1k"]
+    C --> D3["SAM.gov + USAspending<br/>$2.50 / 1k"]
+    C --> D4["EU TED + UK Tenders<br/>$4.00 / 1k"]
+    C --> D5["UK Companies House + Gazette<br/>$2.50 / 1k"]
+```
 
 ## Tools Included
 
