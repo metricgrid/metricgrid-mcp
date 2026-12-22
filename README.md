@@ -15,6 +15,8 @@ Query five live government & regulatory data pipelines directly from **Claude De
 | `lookup_uk_company` | [`metricgrid/uk-companies-house-extractor`](https://apify.com/metricgrid/uk-companies-house-extractor) | **$2.50 / 1k** | UK Companies House + London Gazette insolvency notices & 0–100 health score |
 
 > **Need an Apify token?** Create a free Apify account ($5/mo free credit, no credit card required) at [apify.com](https://apify.com/)<!-- AFFILIATE_LINK_PLACEHOLDER: append ?fpr=YOUR_CODE once approved --> and copy your API token from **Settings → Integrations**.
+>
+> **Billing:** This MCP server and its `SKILL.md` packs are free (MIT). The five underlying MetricGrid Actors are paid Apify Actors—usage is billed directly by Apify to your Apify account via your `APIFY_TOKEN` (using Apify's $5/mo free credit first).
 
 ---
 
