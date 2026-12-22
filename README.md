@@ -39,6 +39,40 @@ flowchart LR
 
 ---
 
+## Example Prompts (Claude / Cursor / Codex)
+
+Once connected, paste any of these directly into your AI agent:
+
+- **FMCSA + MOTUS:** *"Find Texas trucking carriers with 10–50 trucks that got new authority in the last 30 days or have BIPD insurance renewing soon."*
+- **SEC Form D:** *"Pull the last 7 days of SEC Form D filings for operating startups (exclude pooled funds and REITs) raising over $2M in net-new capital."*
+- **SAM.gov + USAspending:** *"Search active US federal cybersecurity RFPs closing in the next 30 days and show the likely incumbent from USAspending."*
+- **EU TED & UK Tenders:** *"Find open EU and UK public procurement tenders for cloud infrastructure with buyer email addresses included."*
+- **UK Companies House + Gazette:** *"Run a KYB check on UK company number 00000006 and flag any London Gazette insolvency notices or low health scores."*
+
+## Real Sample Output (`lookup_fmcsa_carrier`)
+
+Verified flattened output (`includeMotusJoin: true`, `flattenForClay: true`) from `metricgrid/fmcsa-dot-carrier-extractor`:
+
+```json
+{
+  "dotNumber": "8089104",
+  "legalName": "BRON & CLAUDE ENGINEERING, LLC",
+  "city": "HOUSTON",
+  "state": "TX",
+  "powerUnits": 11,
+  "drivers": 10,
+  "addDate": "20261216",
+  "signal_fleet_size_tier": "mid_11_50",
+  "signal_authority_age_days": 6,
+  "signal_is_new_authority30d": true,
+  "signal_has_out_of_service_flag": false,
+  "primary_email": "bronandclaude@gmail.com",
+  "delta_status": "new"
+}
+```
+
+---
+
 ## Quick Start
 
 ### Claude Desktop / Cursor / Windsurf
@@ -64,6 +98,21 @@ Add to your MCP config (`claude_desktop_config.json` or `.cursor/mcp.json`):
 ```bash
 claude mcp add metricgrid -e APIFY_TOKEN=YOUR_APIFY_TOKEN -- npx -y @metricgrid/mcp-server
 ```
+
+<details>
+<summary><b>Direct REST API (cURL — no MCP client required)</b></summary>
+
+Call any MetricGrid Actor synchronously via Apify's REST endpoint:
+
+```bash
+curl -sS -X POST \
+  "https://api.apify.com/v2/acts/WDGGrFaaUrFBqWQCS/run-sync-get-dataset-items?clean=true&format=json" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"dotNumber":"8089104","includeMotusJoin":true,"flattenForClay":true,"maxItems":1}'
+```
+
+</details>
 
 ### Local Development
 
