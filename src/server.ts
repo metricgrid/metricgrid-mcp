@@ -5,7 +5,7 @@ import { runMetricGridActor, type ApifyClientOptions } from "./apify-client.js";
 export function createMetricGridServer(clientOptions: ApifyClientOptions = {}): McpServer {
   const server = new McpServer({
     name: "metricgrid-mcp",
-    version: "0.2.0",
+    version: "0.2.1",
   });
 
   for (const tool of METRICGRID_TOOLS) {

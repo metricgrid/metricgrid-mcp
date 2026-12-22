@@ -59,7 +59,7 @@ export async function runMetricGridActor(
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
-        "User-Agent": "@metricgrid/mcp-server/0.2.0",
+        "User-Agent": "@metricgrid/mcp-server/0.2.1",
       },
       body: JSON.stringify(payload),
       signal: controller.signal,
