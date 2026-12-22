@@ -1,0 +1,27 @@
+# Smithery configuration for @metricgrid/mcp-server
+# https://smithery.ai/docs/config#smitheryyaml
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - apifyToken
+    properties:
+      apifyToken:
+        type: string
+        title: Apify API Token
+        description: Your Apify personal API token (https://console.apify.com/settings/integrations). Free tier includes $5/mo credit.
+      timeoutMs:
+        type: number
+        title: Request Timeout (ms)
+        default: 120000
+        description: Maximum milliseconds to wait for synchronous Actor dataset output.
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: ["-y", "@metricgrid/mcp-server"],
+      env: {
+        APIFY_TOKEN: config.apifyToken,
+        ...(config.timeoutMs ? { METRICGRID_TIMEOUT_MS: String(config.timeoutMs) } : {})
+      }
+    })

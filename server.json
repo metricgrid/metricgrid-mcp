@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.metricgrid/metricgrid-mcp",
+  "description": "Public-record B2B data pipelines for AI agents: FMCSA 2026 MOTUS carriers & insurance, SEC Form D operating startups, SAM.gov + USAspending incumbents, EU TED & UK Tenders, and UK Companies House + London Gazette KYB.",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/metricgrid/metricgrid-mcp",
+    "source": "github"
+  },
+  "version": "0.2.0",
+  "packages": [
+    {
+      "registry_name": "npm",
+      "name": "@metricgrid/mcp-server",
+      "version": "0.2.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environment_variables": [
+        {
+          "name": "APIFY_TOKEN",
+          "description": "Apify personal API token (https://console.apify.com/settings/integrations)",
+          "is_required": true,
+          "is_secret": true
+        },
+        {
+          "name": "METRICGRID_TIMEOUT_MS",
+          "description": "Optional request timeout in milliseconds (default 120000)",
+          "is_required": false,
+          "is_secret": false
+        }
+      ]
+    }
+  ]
+}

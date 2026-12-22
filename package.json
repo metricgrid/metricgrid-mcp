@@ -1,0 +1,54 @@
+{
+  "name": "@metricgrid/mcp-server",
+  "version": "0.2.0",
+  "description": "MCP server for MetricGrid v0.2 public-record B2B data pipelines on Apify (FMCSA MOTUS, SEC Form D, SAM.gov + USAspending, EU TED + UK FTS, UK Companies House + London Gazette).",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "metricgrid-mcp": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/index.js",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "apify",
+    "fmcsa",
+    "motus",
+    "sec-form-d",
+    "sam-gov",
+    "usaspending",
+    "eu-ted",
+    "uk-companies-house",
+    "revops",
+    "b2b-data"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/metricgrid/metricgrid-mcp.git"
+  },
+  "homepage": "https://metricgrid.github.io",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3"
+  }
+}
