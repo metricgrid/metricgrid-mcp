@@ -124,7 +124,7 @@ export const METRICGRID_TOOLS: readonly MetricGridToolDef[] = [
     toolName: "lookup_fmcsa_carrier",
     actorId: "WDGGrFaaUrFBqWQCS",
     actorSlug: "metricgrid/fmcsa-dot-carrier-extractor",
-    pricePer1k: "$3.00/1k",
+    pricePer1k: "$1.90/1k",
     title: "FMCSA US DOT + 2026 MOTUS Insurance & Authority",
     description:
       "Query US trucking carriers by USDOT number or fleet/state/authority filters, joined with live 2026 DOT Socrata MOTUS insurance, BIPD renewal windows, carrier authority status, and Out-of-Service orders. No API key required. Pay-per-event ($3.00/1k; $0 on unchanged rows in deltaMode).",
@@ -134,7 +134,7 @@ export const METRICGRID_TOOLS: readonly MetricGridToolDef[] = [
     toolName: "search_eu_uk_tenders",
     actorId: "1IME0dAbg0DjdfR1u",
     actorSlug: "metricgrid/eu-uk-public-tenders-extractor",
-    pricePer1k: "$4.00/1k",
+    pricePer1k: "$2.50/1k",
     title: "EU TED & UK Find a Tender Public Procurement",
     description:
       "Search EU Tenders Electronic Daily (TED) and UK Find a Tender (FTS) public procurement notices with extracted buyer emails, phones, CPV codes, and single-notice lookup. No API key required. Pay-per-event ($4.00/1k; $0 on unchanged rows in deltaMode).",
