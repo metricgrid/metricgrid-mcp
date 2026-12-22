@@ -117,7 +117,7 @@ export const METRICGRID_TOOLS: readonly MetricGridToolDef[] = [
     pricePer1k: "$3.00/1k",
     title: "SEC Form D Operating Startups & Net-New Raises",
     description:
-      "Extract SEC EDGAR Form D and Form D/A private funding filings with operating-startup classification (optional pooled-fund/REIT/SPV exclusion) and net-new capital math on amendments. No API key required. Pay-per-event ($3.00/1k; $0 on unchanged rows in deltaMode).",
+      "Extract SEC EDGAR Form D and Form D/A private funding filings with operating-startup classification (optional pooled-fund/REIT/SPV exclusion) and net-new capital math on amendments. No API key required. Pay-per-event ($1.90/1k; $0 on unchanged rows in deltaMode).",
     inputShape: secFormDInputShape,
   },
   {
@@ -127,7 +127,7 @@ export const METRICGRID_TOOLS: readonly MetricGridToolDef[] = [
     pricePer1k: "$1.90/1k",
     title: "FMCSA US DOT + 2026 MOTUS Insurance & Authority",
     description:
-      "Query US trucking carriers by USDOT number or fleet/state/authority filters, joined with live 2026 DOT Socrata MOTUS insurance, BIPD renewal windows, carrier authority status, and Out-of-Service orders. No API key required. Pay-per-event ($3.00/1k; $0 on unchanged rows in deltaMode).",
+      "Query US trucking carriers by USDOT number or fleet/state/authority filters, joined with live 2026 DOT Socrata MOTUS insurance, BIPD renewal windows, carrier authority status, and Out-of-Service orders. No API key required. Pay-per-event ($1.90/1k; $0 on unchanged rows in deltaMode).",
     inputShape: fmcsaCarrierInputShape,
   },
   {
@@ -137,7 +137,7 @@ export const METRICGRID_TOOLS: readonly MetricGridToolDef[] = [
     pricePer1k: "$2.50/1k",
     title: "EU TED & UK Find a Tender Public Procurement",
     description:
-      "Search EU Tenders Electronic Daily (TED) and UK Find a Tender (FTS) public procurement notices with extracted buyer emails, phones, CPV codes, and single-notice lookup. No API key required. Pay-per-event ($4.00/1k; $0 on unchanged rows in deltaMode).",
+      "Search EU Tenders Electronic Daily (TED) and UK Find a Tender (FTS) public procurement notices with extracted buyer emails, phones, CPV codes, and single-notice lookup. No API key required. Pay-per-event ($2.50/1k; $0 on unchanged rows in deltaMode).",
     inputShape: euUkTendersInputShape,
   },
   {
