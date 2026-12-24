@@ -4,7 +4,10 @@
 [![Open Live Catalog & Guides](https://img.shields.io/badge/Live_Catalog_%26_Guides-metricgrid.github.io-1e293b?style=for-the-badge)](https://metricgrid.github.io/)
 [![View 5 Paid Actors on Apify](https://img.shields.io/badge/5_Paid_Actors-Apify_Store-334155?style=for-the-badge)](https://apify.com/metricgrid)
 
-[![npm version](https://img.shields.io/npm/v/@metricgrid/mcp-server?color=0f766e)](https://www.npmjs.com/package/@metricgrid/mcp-server) [![npm downloads](https://img.shields.io/npm/dm/@metricgrid/mcp-server?color=0f766e)](https://www.npmjs.com/package/@metricgrid/mcp-server) [![CI](https://github.com/metricgrid/metricgrid-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/metricgrid/metricgrid-mcp/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/License-MIT-0f766e) ![Pay-Per-Event](https://img.shields.io/badge/Apify_Actors-$2.50–$4.00%2F1k-111827) ![Zero Gov API Keys](https://img.shields.io/badge/Gov_API_Keys-None_Required-0369a1)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/metricgrid/metricgrid-mcp)
+[![metricgrid-mcp MCP server](https://glama.ai/mcp/servers/metricgrid/metricgrid-mcp/badge)](https://glama.ai/mcp/servers/metricgrid/metricgrid-mcp)
+
+[![npm version](https://img.shields.io/npm/v/@metricgrid/mcp-server?color=0f766e)](https://www.npmjs.com/package/@metricgrid/mcp-server) [![npm downloads](https://img.shields.io/npm/dm/@metricgrid/mcp-server?color=0f766e)](https://www.npmjs.com/package/@metricgrid/mcp-server) [![CI](https://github.com/metricgrid/metricgrid-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/metricgrid/metricgrid-mcp/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/License-MIT-0f766e) ![Pay-Per-Event](https://img.shields.io/badge/Apify_Actors-$1.90–$3.00%2F1k-111827) ![Zero Gov API Keys](https://img.shields.io/badge/Gov_API_Keys-None_Required-0369a1)
 
 **MCP server and MIT Agent Skill Packs for MetricGrid v0.2 public-record B2B data pipelines on Apify.**
 
@@ -20,8 +23,8 @@ Query five live government & regulatory data pipelines directly from **Claude De
 |---|---|---|---|
 | `search_sam_gov` | [`metricgrid/sam-gov-contracts-extractor`](https://apify.com/metricgrid/sam-gov-contracts-extractor) | **$2.50 / 1k** | SAM.gov RFPs + live USAspending.gov top incumbent & past award count |
 | `search_sec_form_d` | [`metricgrid/sec-form-d-funding-extractor`](https://apify.com/metricgrid/sec-form-d-funding-extractor) | **$3.00 / 1k** | SEC EDGAR Form D & D/A + `excludePooledFunds` + net-new capital raised |
-| `lookup_fmcsa_carrier` | [`metricgrid/fmcsa-dot-carrier-extractor`](https://apify.com/metricgrid/fmcsa-dot-carrier-extractor) | **$3.00 / 1k** | FMCSA Census + live 2026 MOTUS insurance, BIPD renewal window & OOS flags |
-| `search_eu_uk_tenders` | [`metricgrid/eu-uk-public-tenders-extractor`](https://apify.com/metricgrid/eu-uk-public-tenders-extractor) | **$4.00 / 1k** | EU TED + UK Find a Tender + extracted buyer emails & phones |
+| `lookup_fmcsa_carrier` | [`metricgrid/fmcsa-dot-carrier-extractor`](https://apify.com/metricgrid/fmcsa-dot-carrier-extractor) | **$1.90 / 1k** | FMCSA Census + live 2026 MOTUS insurance, BIPD renewal window & OOS flags |
+| `search_eu_uk_tenders` | [`metricgrid/eu-uk-public-tenders-extractor`](https://apify.com/metricgrid/eu-uk-public-tenders-extractor) | **$2.50 / 1k** | EU TED + UK Find a Tender + extracted buyer emails & phones |
 | `lookup_uk_company` | [`metricgrid/uk-companies-house-extractor`](https://apify.com/metricgrid/uk-companies-house-extractor) | **$2.50 / 1k** | UK Companies House + London Gazette insolvency notices & 0–100 health score |
 
 > **Need an Apify token?** Create a free Apify account ($5/mo free credit, no credit card required) at [apify.com](https://apify.com/)<!-- AFFILIATE_LINK_PLACEHOLDER: append ?fpr=YOUR_CODE once approved --> and copy your API token from **Settings → Integrations**.

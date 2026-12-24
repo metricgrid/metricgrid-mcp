@@ -23,4 +23,4 @@ Use this skill when tracking European Union or UK public-sector tenders, filteri
 ## Cost & Execution Reference
 
 - **MCP tool:** `search_eu_uk_tenders` (`@metricgrid/mcp-server`)
-- **Apify Actor:** `metricgrid/eu-uk-public-tenders-extractor` (`1IME0dAbg0DjdfR1u`) — **$4.00 / 1,000 notices** (`$0` on unchanged rows in `deltaMode`; no API key needed).
+- **Apify Actor:** `metricgrid/eu-uk-public-tenders-extractor` (`1IME0dAbg0DjdfR1u`) — **$2.50 / 1,000 notices** (`$0` on unchanged rows in `deltaMode`; no API key needed).

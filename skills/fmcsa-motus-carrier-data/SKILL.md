@@ -30,4 +30,4 @@ Use this skill whenever working with USDOT numbers, freight broker carrier onboa
 ## Cost & Execution Reference
 
 - **MCP tool:** `lookup_fmcsa_carrier` (`@metricgrid/mcp-server`)
-- **Apify Actor:** `metricgrid/fmcsa-dot-carrier-extractor` (`WDGGrFaaUrFBqWQCS`) — **$3.00 / 1,000 carriers** (`$0` on unchanged rows when `deltaMode` is enabled; no API key needed).
+- **Apify Actor:** `metricgrid/fmcsa-dot-carrier-extractor` (`WDGGrFaaUrFBqWQCS`) — **$1.90 / 1,000 carriers** (`$0` on unchanged rows when `deltaMode` is enabled; no API key needed).
