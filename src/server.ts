@@ -158,7 +158,7 @@ export function createMetricGridServer(clientOptions: ApifyClientOptions = {}): 
 
   server.prompt(
     "find_federal_contracts",
-    "Find active US federal procurement opportunities on SAM.gov joined with USAspending incumbent data.",
+    "Find active US federal procurement opportunities on SAM.gov with notice details and USAspending NAICS market award history.",
     { keyword: z.string().describe("Procurement keyword or NAICS focus, e.g. cybersecurity or logistics") },
     ({ keyword }) => ({
       messages: [
@@ -166,7 +166,7 @@ export function createMetricGridServer(clientOptions: ApifyClientOptions = {}): 
           role: "user",
           content: {
             type: "text",
-            text: `Call search_sam_gov with keyword="${keyword}", includeIncumbentJoin=true, and maxItems=15. Summarize top open opportunities, response deadlines, set-aside type, agency, and incumbent award history.`,
+            text: `Call search_sam_gov with keyword="${keyword}", includePastAwards=true, and maxItems=15. Summarize top open opportunities, response deadlines, set-aside type, agency, and the NAICS market award history.`,
           },
         },
       ],

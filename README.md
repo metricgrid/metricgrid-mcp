@@ -21,11 +21,11 @@ Query five live government & regulatory data pipelines directly from **Claude De
 
 | MCP Tool | Apify Actor | Pricing (Pay-Per-Event) | Multi-Source Join & Key Signals |
 |---|---|---|---|
-| `search_sam_gov` | [`metricgrid/sam-gov-contracts-extractor`](https://apify.com/metricgrid/sam-gov-contracts-extractor) | **$2.50 / 1k** | SAM.gov RFPs + live USAspending.gov top incumbent & past award count |
+| `search_sam_gov` | [`metricgrid/sam-gov-contracts-extractor`](https://apify.com/metricgrid/sam-gov-contracts-extractor) | **$2.50 / 1k** | SAM.gov RFPs + notice details (contacts, award winner) & USAspending.gov NAICS market history |
 | `search_sec_form_d` | [`metricgrid/sec-form-d-funding-extractor`](https://apify.com/metricgrid/sec-form-d-funding-extractor) | **$3.00 / 1k** | SEC EDGAR Form D & D/A + `excludePooledFunds` + net-new capital raised |
 | `lookup_fmcsa_carrier` | [`metricgrid/fmcsa-dot-carrier-extractor`](https://apify.com/metricgrid/fmcsa-dot-carrier-extractor) | **$1.90 / 1k** | FMCSA Census + live 2026 MOTUS insurance, BIPD renewal window & OOS flags |
 | `search_eu_uk_tenders` | [`metricgrid/eu-uk-public-tenders-extractor`](https://apify.com/metricgrid/eu-uk-public-tenders-extractor) | **$2.50 / 1k** | EU TED + UK Find a Tender + extracted buyer emails & phones |
-| `lookup_uk_company` | [`metricgrid/uk-companies-house-extractor`](https://apify.com/metricgrid/uk-companies-house-extractor) | **$2.50 / 1k** | UK Companies House + London Gazette insolvency notices & 0–100 health score |
+| `lookup_uk_company` | [`metricgrid/uk-companies-house-extractor`](https://apify.com/metricgrid/uk-companies-house-extractor) | **$2.50 / 1k** | UK Companies House + London Gazette insolvency notices & 0–100 filing & status risk score |
 
 > **Need an Apify token?** Create a free Apify account ($5/mo free credit, no credit card required) at [apify.com](https://apify.com/)<!-- AFFILIATE_LINK_PLACEHOLDER: append ?fpr=YOUR_CODE once approved --> and copy your API token from **Settings → Integrations**.
 >
@@ -39,9 +39,9 @@ Once connected, paste any of these directly into your AI agent:
 
 - **FMCSA + MOTUS:** *"Find Texas trucking carriers with 10–50 trucks that got new authority in the last 30 days or have BIPD insurance renewing soon."*
 - **SEC Form D:** *"Pull the last 7 days of SEC Form D filings for operating startups (exclude pooled funds and REITs) raising over $2M in net-new capital."*
-- **SAM.gov + USAspending:** *"Search active US federal cybersecurity RFPs closing in the next 30 days and show the likely incumbent from USAspending."*
+- **SAM.gov + USAspending:** *"Search active US federal cybersecurity RFPs closing in the next 30 days and show the top USAspending award recipients in that NAICS."*
 - **EU TED & UK Tenders:** *"Find open EU and UK public procurement tenders for cloud infrastructure with buyer email addresses included."*
-- **UK Companies House + Gazette:** *"Run a KYB check on UK company number 00000006 and flag any London Gazette insolvency notices or low health scores."*
+- **UK Companies House + Gazette:** *"Run a KYB check on UK company number 00000006 and flag any London Gazette insolvency notices or high filing & status risk scores."*
 
 ## Real Sample Output (`lookup_fmcsa_carrier`)
 
@@ -125,9 +125,9 @@ Copy any folder from `skills/` into your project's `.claude/skills/` or `.cursor
 - `skills/metricgrid-public-records/SKILL.md` — Combined router across all 5 registries
 - `skills/fmcsa-motus-carrier-data/SKILL.md` — 2026 FMCSA MOTUS insurance, authority & OOS compliance
 - `skills/sec-form-d-clean-startups/SKILL.md` — SEC Form D operating startups & Form D/A net-new raise math
-- `skills/sam-gov-incumbent-intel/SKILL.md` — SAM.gov active RFPs + USAspending incumbent matching
+- `skills/sam-gov-incumbent-intel/SKILL.md` — SAM.gov active RFPs + USAspending NAICS market history
 - `skills/eu-uk-public-tenders/SKILL.md` — EU TED + UK Find a Tender buyer contact extraction
-- `skills/uk-companies-house-kyb/SKILL.md` — UK Companies House + London Gazette KYB health scoring
+- `skills/uk-companies-house-kyb/SKILL.md` — UK Companies House + London Gazette KYB filing & status risk scoring
 
 ---
 

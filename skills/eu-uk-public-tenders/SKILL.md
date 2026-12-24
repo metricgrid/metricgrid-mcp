@@ -10,14 +10,15 @@ Use this skill when tracking European Union or UK public-sector tenders, filteri
 
 ## Key Domain Gotchas
 
-1. **Country codes use ISO-3:** Pass 3-letter codes such as `"DEU"`, `"FRA"`, `"POL"`, `"ROU"`, or `"GBR"` (setting `"GBR"` queries UK Find a Tender).
+1. **Country codes:** ISO-3 codes such as `"DEU"`, `"FRA"`, `"POL"`, `"ROU"`, or `"GBR"` work, and so do ISO-2 codes and aliases (`"DE"`, `"UK"`, `"GB"`). UK/GB/GBR queries UK Find a Tender.
+4. **Default stage is open tenders:** without `noticeStage`, awards and planning notices are not returned. Each row has a `stage` field.
 2. **Prefix-match CPV codes:** Pass `cpvCode` prefixes like `"72"` (IT services) or `"3314"` (medical consumables) rather than full 8-digit codes when scanning a vertical.
 3. **Buyer contacts are normalized:** Use `primary_email`, `primary_email_domain`, `buyerPhone`, and `signal_has_buyer_contact` to route directly into outbound or CRM workflows.
 
 ## Exact Input Parameters (`search_eu_uk_tenders`)
 
 - **Single-row lookup:** `noticeId` (EU TED publication number like `"850550-2026"` or UK FTS notice ID)
-- **Batch filters:** `sourceMode` (`"BOTH" | "EU_TED" | "UK_FTS"`, default `"BOTH"`), `keywords`, `country` (ISO-3), `cpvCode`, `publishedSinceDays` (1–365, default 14), `maxItems` (1–1000, default 25)
+- **Batch filters:** `sourceMode` (`"BOTH" | "EU_TED" | "UK_FTS"`, default `"BOTH"`), `keywords`, `country` (ISO-3), `cpvCode`, `publishedSinceDays` (1–365, default 14), `noticeStage` (`"open_tenders" | "all" | "awards" | "planning"`, default `"open_tenders"`: only active competitions; use `"all"` for every notice type), `maxItems` (1–1000, default 25)
 - **v0.2 controls:** `deltaMode`, `stateStoreName`, `webhookUrl`, `flattenForClay`
 
 ## Cost & Execution Reference

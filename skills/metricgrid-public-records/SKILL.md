@@ -14,7 +14,7 @@ Use this skill when building RevOps enrichment, compliance monitoring, procureme
 |---|---|---|---|---|
 | US trucking carriers, 2026 MOTUS insurance renewals, OOS flags | `lookup_fmcsa_carrier` | `metricgrid/fmcsa-dot-carrier-extractor` (`WDGGrFaaUrFBqWQCS`) | `dotNumber` | $1.90 / 1k |
 | US private startup raises, Form D/A net-new capital, pooled-fund filter | `search_sec_form_d` | `metricgrid/sec-form-d-funding-extractor` (`dprP72ocPDHIp5Y5b`) | `cik` | $3.00 / 1k |
-| US federal RFPs + USAspending incumbent awards | `search_sam_gov` | `metricgrid/sam-gov-contracts-extractor` (`rBfY4nammhKe9o21q`) | `solicitationNumber` | $2.50 / 1k |
+| US federal RFPs + notice details + USAspending NAICS market history | `search_sam_gov` | `metricgrid/sam-gov-contracts-extractor` (`rBfY4nammhKe9o21q`) | `solicitationNumber` | $2.50 / 1k |
 | EU TED & UK Find a Tender procurement + buyer emails/phones | `search_eu_uk_tenders` | `metricgrid/eu-uk-public-tenders-extractor` (`1IME0dAbg0DjdfR1u`) | `noticeId` | $2.50 / 1k |
 | UK company KYB, directors, filings, London Gazette insolvency score | `lookup_uk_company` | `metricgrid/uk-companies-house-extractor` (`sEd1yI3BxAykiWEP0`) | `companyNumber` | $2.50 / 1k |
 

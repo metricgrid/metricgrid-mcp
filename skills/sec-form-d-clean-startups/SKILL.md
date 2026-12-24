@@ -17,14 +17,16 @@ Use this skill when building startup funding trackers, VC/GTM lead feeds, or SEC
 ## Exact Input Parameters (`search_sec_form_d`)
 
 - **Single-row lookup:** `cik`
-- **Batch filters:** `startDate`, `endDate` (`YYYY-MM-DD`), `minOfferingAmount`, `maxOfferingAmount` (USD integer), `industryGroup` (e.g., `"Other Technology"`), `state` (2-letter code, e.g., `"CA"`), `maxItems` (1–500, default 50)
-- **Filtering & v0.2 controls:** `excludePooledFunds` (default `false` — set `true` for operating startups), `deltaMode` (`"off" | "new_only" | "new_and_changed"`), `stateStoreName`, `webhookUrl`, `flattenForClay` (default `false`)
+- **Batch filters:** `startDate`, `endDate` (`YYYY-MM-DD`), `minOfferingAmount`, `maxOfferingAmount` (USD integer), `industryGroup` (e.g., `"Other Technology"`), `state` (2-letter code, e.g., `"CA"`), `minAmountSold`, `minInvestors`, `filingType` (`"all" | "new_only" | "amendments_only"`), `latestPerIssuer`, `maxItems` (1–500, default 50)
+- **Filtering & v0.2 controls:** `excludePooledFunds` (default `false` — set `true` for operating startups; applied before `maxItems` is counted), `deltaMode` (`"off" | "new_only" | "new_and_changed"`), `stateStoreName`, `webhookUrl`, `flattenForClay` (default `false`)
 
 ## Key Output Signals
 
 - `_signals.entityClass`, `_signals.isOperatingStartup`, `_signals.isAmendment`
 - `_signals.priorAmountSold`, `_signals.netNewAmountSold`, `_signals.percentSold`, `_signals.roundSizeTier`
 - `priorFilingAccession`
+- Amounts (`totalOfferingAmount`, `totalAmountSold`, `totalRemaining`, `minimumInvestment`) are numbers or `null` when "Indefinite"
+- `issuerPhone`, `investorsCount`, `federalExemptions`, `securityTypes`, `signerName`, structured `relatedPersons`
 
 ## Cost & Execution Reference
 

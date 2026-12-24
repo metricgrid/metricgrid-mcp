@@ -12,17 +12,18 @@ Use this skill when verifying UK B2B counterparties, onboarding suppliers/mercha
 
 1. **Companies House status lags insolvency petitions:** Winding-up petitions and administrator appointments often appear in **The Gazette (London Gazette)** before a company's Companies House status flips from `active`. Always keep `includeGazetteInsolvency: true`.
 2. **8-character company numbers:** Pad numeric UK company numbers with leading zeros (e.g., `"00445790"` for TESCO PLC) when doing single-row KYB lookups via `companyNumber`.
-3. **No API key required:** Leave `apiKey` empty to run via public endpoints, or pass an official key if you have one.
+3. **No API key required:** Companies House authentication is built into the Actor—no user API key parameter is needed.
 
 ## Exact Input Parameters (`lookup_uk_company`)
 
 - **Single-row lookup:** `companyNumber` (8-character UK company number)
-- **Batch search:** `searchQuery`, `companyStatus` (`"all" | "active" | "dissolved" | "liquidation"`), `includeOfficers` (default `true`), `maxOfficersPerCompany` (0–50, default 5), `includeFilings` (default `true`), `maxFilingsPerCompany` (0–50, default 5), `apiKey` (optional), `maxItems` (1–1000, default 25)
+- **Batch search:** `searchQuery`, `sicCodes`, `location`, `incorporatedFrom`, `incorporatedTo`, `companyNumbers`, `companyStatus` (`"all" | "active" | "dissolved" | "liquidation"`), `includeOfficers` (default `true`), `maxOfficersPerCompany` (0–25, default 5), `includeFilings` (default `true`), `maxFilingsPerCompany` (0–25, default 5), `maxItems` (1–500, default 25), `currentNameOnly` (default `false`), `includePsc` (default `true`)
 - **Enrichment & v0.2 controls:** `includeGazetteInsolvency` (default `true`), `deltaMode`, `stateStoreName`, `webhookUrl`, `flattenForClay`
 
 ## Key Output Signals
 
-- `signal_health_score` (0–100), `signal_health_band` (`strong`, `moderate`, `watch`, `distressed`), `signal_company_age_years`
+- Filing & status risk score (0–100, higher = lower risk): `filing_status_risk_score`, `filing_status_risk_band` (`low_risk`, `moderate_risk`, `elevated_risk`, `high_risk`), `filing_status_risk_deductions` in flat output; `_signals.filingStatusRiskScore` / `filingStatusRiskBand` / `filingStatusRiskDeductions` in nested output. Nested output still includes the old names `_signals.healthScore`, `healthBand`, `healthDeductions`.
+- `company_age_years`, officer totals (`officers_total`, `officers_active_total`, `officers_resigned_total`), charge counts, PSC columns
 - `gazetteInsolvency` (`source: "thegazette.co.uk"`, `noticeCount`, `latestNoticeDate`)
 - `accountsOverdue`, `confirmationOverdue`, `hasCharges`
 
