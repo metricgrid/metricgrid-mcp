@@ -6,7 +6,7 @@ import { runMetricGridActor, type ApifyClientOptions } from "./apify-client.js";
 export function createMetricGridServer(clientOptions: ApifyClientOptions = {}): McpServer {
   const server = new McpServer({
     name: "metricgrid-mcp",
-    version: "0.2.1",
+    version: "0.2.2",
   });
 
   // 1. Tools (5 live v0.2 Actors)
