@@ -11,8 +11,6 @@ const LIVE_SCHEMA_PATHS: Record<string, string> = {
     "/workspace/metricgrid-wave1/apify-actor-portfolio/actors/sam-gov-contracts-extractor/.actor/input_schema.json",
   search_sec_form_d:
     "/workspace/metricgrid-wave1/apify-actor-portfolio/actors/sec-form-d-funding-extractor/.actor/input_schema.json",
-  lookup_fmcsa_carrier:
-    "/workspace/metricgrid-wave1/apify-actor-portfolio/actors/fmcsa-dot-carrier-extractor/.actor/input_schema.json",
   search_eu_uk_tenders:
     "/workspace/metricgrid-wave2/actors/eu-uk-public-tenders-extractor/.actor/input_schema.json",
   lookup_uk_company:
@@ -20,7 +18,7 @@ const LIVE_SCHEMA_PATHS: Record<string, string> = {
 };
 
 describe("MetricGrid MCP Server — Tool Registration & Schema Parity", () => {
-  it("registers all 5 MetricGrid tools over MCP protocol", async () => {
+  it("registers exactly the 4 live MetricGrid tools over MCP protocol", async () => {
     const server = createMetricGridServer({ token: "test-token" });
     const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
     const client = new Client({ name: "test-client", version: "1.0.0" });
@@ -30,7 +28,6 @@ describe("MetricGrid MCP Server — Tool Registration & Schema Parity", () => {
     const { tools } = await client.listTools();
     const names = tools.map((t) => t.name).sort();
     expect(names).toEqual([
-      "lookup_fmcsa_carrier",
       "lookup_uk_company",
       "search_eu_uk_tenders",
       "search_sam_gov",
@@ -68,8 +65,8 @@ describe("MetricGrid Apify Client & Mocked MCP Invocation", () => {
       new Response(
         JSON.stringify([
           {
-            dotNumber: "1234567",
-            legalName: "ACME FREIGHT LLC",
+            solicitationNumber: "W912DY26R0001",
+            title: "Example opportunity",
             delta_status: "new",
           },
         ]),
@@ -86,10 +83,9 @@ describe("MetricGrid Apify Client & Mocked MCP Invocation", () => {
     await Promise.all([server.connect(serverTransport), client.connect(clientTransport)]);
 
     const res = await client.callTool({
-      name: "lookup_fmcsa_carrier",
+      name: "search_sam_gov",
       arguments: {
-        dotNumber: "1234567",
-        includeMotusJoin: true,
+        solicitationNumber: "W912DY26R0001",
         flattenForClay: true,
         deltaMode: "new_and_changed",
       },
@@ -98,14 +94,13 @@ describe("MetricGrid Apify Client & Mocked MCP Invocation", () => {
     expect(mockFetch).toHaveBeenCalledTimes(1);
     const [url, init] = mockFetch.mock.calls[0] as [string, RequestInit];
     expect(url).toBe(
-      "https://api.apify.com/v2/acts/WDGGrFaaUrFBqWQCS/run-sync-get-dataset-items?clean=true&format=json"
+      "https://api.apify.com/v2/acts/rBfY4nammhKe9o21q/run-sync-get-dataset-items?clean=true&format=json"
     );
     expect((init.headers as Record<string, string>).Authorization).toBe(
       "Bearer apify_api_mock_token"
     );
     expect(JSON.parse(init.body as string)).toEqual({
-      dotNumber: "1234567",
-      includeMotusJoin: true,
+      solicitationNumber: "W912DY26R0001",
       flattenForClay: true,
       deltaMode: "new_and_changed",
     });
@@ -115,7 +110,7 @@ describe("MetricGrid Apify Client & Mocked MCP Invocation", () => {
     const parsed = JSON.parse(text);
     expect(parsed.status).toBe("ok");
     expect(parsed.count).toBe(1);
-    expect(parsed.items[0].dotNumber).toBe("1234567");
+    expect(parsed.items[0].solicitationNumber).toBe("W912DY26R0001");
 
     await client.close();
     await server.close();
@@ -167,7 +162,7 @@ describe("MetricGrid Apify Client & Mocked MCP Invocation", () => {
 });
 
 describe("MetricGrid MCP Resources & Workflow Prompts", () => {
-  it("exposes metricgrid://catalog resource and 5 workflow prompts", async () => {
+  it("exposes metricgrid://catalog resource and 4 workflow prompts", async () => {
     const server = createMetricGridServer({ token: "test-token" });
     const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
     const client = new Client({ name: "test-client", version: "1.0.0" });
@@ -178,7 +173,7 @@ describe("MetricGrid MCP Resources & Workflow Prompts", () => {
 
     const catalogRes = await client.readResource({ uri: "metricgrid://catalog" });
     const catalogJson = JSON.parse((catalogRes.contents[0] as { text: string }).text);
-    expect(catalogJson.tools).toHaveLength(5);
+    expect(catalogJson.tools).toHaveLength(4);
     expect(catalogJson.startFeeUsd).toBe(0);
 
     const { prompts } = await client.listPrompts();
@@ -187,14 +182,13 @@ describe("MetricGrid MCP Resources & Workflow Prompts", () => {
       "find_federal_contracts",
       "find_funded_startups",
       "screen_uk_company",
-      "vet_us_carrier",
     ]);
 
     const promptRes = await client.getPrompt({
-      name: "vet_us_carrier",
-      arguments: { dotNumber: "2845120" },
+      name: "screen_uk_company",
+      arguments: { query: "00445790" },
     });
-    expect((promptRes.messages[0].content as { text: string }).text).toContain("2845120");
+    expect((promptRes.messages[0].content as { text: string }).text).toContain("00445790");
 
     await client.close();
     await server.close();

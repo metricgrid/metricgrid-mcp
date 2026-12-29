@@ -59,27 +59,6 @@ export const secFormDInputShape = {
   ...deltaFields,
 };
 
-export const fmcsaCarrierInputShape = {
-  phyState: z.string().optional().describe("Two-letter US physical state code (e.g., 'TX', 'CO', 'CA')."),
-  minPowerUnits: z.number().int().min(0).optional().describe("Minimum fleet power units (numeric floor)."),
-  maxPowerUnits: z.number().int().min(0).optional().describe("Maximum fleet power units (numeric ceiling)."),
-  minDrivers: z.number().int().min(0).optional().describe("Minimum total drivers (numeric floor)."),
-  maxDrivers: z.number().int().min(0).optional().describe("Maximum total drivers (numeric ceiling)."),
-  carrierOperation: z.enum(["A", "B", "C"]).optional().describe("Carrier operation: A = interstate, B = intrastate hazmat, C = intrastate non-hazmat."),
-  addedAfter: z.string().optional().describe("Inclusive authority add_date start in YYYY-MM-DD format (use for newly registered authorities)."),
-  addedBefore: z.string().optional().describe("Inclusive authority add_date end in YYYY-MM-DD format."),
-  cargo: z.array(z.string()).optional().describe("Cargo flags to match (e.g., ['General freight', 'Refrigerated food'])."),
-  dotNumber: z.string().optional().describe("Exact USDOT number for a single-row carrier lookup."),
-  maxItems: z.number().int().min(1).max(5000).optional().describe("Hard cap on returned carriers (default 100, max 5000)."),
-  includeMotusJoin: z.boolean().optional().describe("When true (default), joins live 2026 DOT Socrata MOTUS Complete Insurance (6w58-hmdi), MOTUS Complete Carrier authority (b7hi-urve), and Out-of-Service Orders."),
-  usdotStatus: z.enum(["A", "I"]).optional().describe("USDOT status code: A = Active, I = Inactive."),
-  authorityStatus: z.enum(["Active", "Inactive", "Pending", "Withdrawn"]).optional().describe("Keep carriers whose 2026 MOTUS operating authority matches this status (requires includeMotusJoin: true)."),
-  hasInsurance: z.boolean().optional().describe("Keep only carriers with a MOTUS insurance policy on file."),
-  renewalWithinDays: z.number().int().min(0).optional().describe("Keep only carriers whose estimated BIPD policy anniversary is within this many days (e.g., 30, 60, 90)."),
-  entityType: z.enum(["carrier", "broker", "freight_forwarder"]).optional().describe("Filter by role: carrier, broker, or freight_forwarder."),
-  ...deltaFields,
-};
-
 export const euUkTendersInputShape = {
   noticeId: z.string().optional().describe("Single procurement notice lookup by EU TED publication number (e.g., '850550-2026') or UK FTS notice ID."),
   noticeStage: z.enum(["open_tenders", "all", "awards", "planning"]).optional().describe("Procurement stage filter. Default 'open_tenders' returns only active competitions; use 'all' for every notice type, 'awards' for award notices, 'planning' for early market engagement."),
@@ -140,18 +119,8 @@ export const METRICGRID_TOOLS: readonly MetricGridToolDef[] = [
     pricePer1k: "$3.00/1k",
     title: "SEC Form D Operating Startups & Net-New Raises",
     description:
-      "Extract SEC EDGAR Form D and Form D/A private funding filings with operating-startup classification (optional pooled-fund/REIT/SPV exclusion) and net-new capital math on amendments. No API key required. Pay-per-event ($1.90/1k; $0 on unchanged rows in deltaMode).",
+      "Extract SEC EDGAR Form D and Form D/A private funding filings with operating-startup classification (optional pooled-fund/REIT/SPV exclusion) and net-new capital math on amendments. No API key required. Pay-per-event ($3.00/1k; $0 on unchanged rows in deltaMode).",
     inputShape: secFormDInputShape,
-  },
-  {
-    toolName: "lookup_fmcsa_carrier",
-    actorId: "WDGGrFaaUrFBqWQCS",
-    actorSlug: "metricgrid/fmcsa-dot-carrier-extractor",
-    pricePer1k: "$1.90/1k",
-    title: "FMCSA US DOT + 2026 MOTUS Insurance & Authority",
-    description:
-      "Query US trucking carriers by USDOT number or fleet/state/authority filters, joined with live 2026 DOT Socrata MOTUS insurance, BIPD renewal windows, carrier authority status, and Out-of-Service orders. No API key required. Pay-per-event ($1.90/1k; $0 on unchanged rows in deltaMode).",
-    inputShape: fmcsaCarrierInputShape,
   },
   {
     toolName: "search_eu_uk_tenders",

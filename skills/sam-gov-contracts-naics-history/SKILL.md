@@ -1,5 +1,5 @@
 ---
-name: sam-gov-incumbent-intel
+name: sam-gov-contracts-naics-history
 description: Search active US federal contract opportunities on SAM.gov with each notice's detail record, live USAspending.gov NAICS market history and deadline urgency signals without a SAM.gov API key.
 license: MIT
 ---
@@ -10,7 +10,7 @@ Use this skill when monitoring US federal solicitations, qualifying GovCon bids,
 
 ## Key Domain Gotchas
 
-1. **USAspending adds NAICS market context (not the contract incumbent):** Pair each solicitation's NAICS code against live USAspending.gov historical awards (`includePastAwards: true`) to surface `naicsMarketHistory_topRecipient` and `naicsMarketHistory_topAwardUsd`. This is market context, not the previous winner of that contract; the winner of an award notice is in `awardeeName`, `awardeeUei` and `awardAmountUsd`.
+1. **USAspending adds NAICS market context (not the previous winner of that contract):** Pair each solicitation's NAICS code against live USAspending.gov historical awards (`includePastAwards: true`) to surface `naicsMarketHistory_topRecipient` and `naicsMarketHistory_topAwardUsd`. This is market context, not the previous winner of that contract; the winner of an award notice is in `awardeeName`, `awardeeUei` and `awardAmountUsd`.
 2. **Filter out expired noise:** Keep `activeOnly: true` (default) and sort by `_signals.daysToDeadline` and `_signals.urgencyTier` before alerting BD teams.
 3. **Zero SAM.gov API key friction:** SAM.gov keys expire every 90 days and throttle at low daily limits; MetricGrid's Actor runs with no SAM.gov API key required.
 

@@ -6,10 +6,10 @@ import { runMetricGridActor, type ApifyClientOptions } from "./apify-client.js";
 export function createMetricGridServer(clientOptions: ApifyClientOptions = {}): McpServer {
   const server = new McpServer({
     name: "metricgrid-mcp",
-    version: "0.2.2",
+    version: "0.2.3",
   });
 
-  // 1. Tools (5 live v0.2 Actors)
+  // 1. Tools (4 live v0.2 Actors)
   for (const tool of METRICGRID_TOOLS) {
     server.tool(
       tool.toolName,
@@ -102,23 +102,6 @@ export function createMetricGridServer(clientOptions: ApifyClientOptions = {}): 
   );
 
   // 3. Built-in Workflow Prompts for Claude Desktop, Cursor & MCP Clients
-  server.prompt(
-    "vet_us_carrier",
-    "Vet a US trucking carrier by USDOT number with FMCSA census + 2026 MOTUS insurance join.",
-    { dotNumber: z.string().describe("7-digit USDOT number, e.g. 2845120") },
-    ({ dotNumber }) => ({
-      messages: [
-        {
-          role: "user",
-          content: {
-            type: "text",
-            text: `Call lookup_fmcsa_carrier with dotNumber="${dotNumber}", includeMotusJoin=true, and flattenForClay=true. Summarize operating authority status, BIPD insurance coverage & renewal window, fleet size, and any safety or out-of-service flags.`,
-          },
-        },
-      ],
-    })
-  );
-
   server.prompt(
     "screen_uk_company",
     "Run a UK KYB check on a company name or number (Companies House + PSCs + London Gazette insolvency).",

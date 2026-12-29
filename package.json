@@ -1,7 +1,7 @@
 {
   "name": "@metricgrid/mcp-server",
-  "version": "0.2.2",
-  "description": "MCP server for MetricGrid v0.2 public-record B2B data pipelines on Apify (FMCSA MOTUS, SEC Form D, SAM.gov + USAspending, EU TED + UK FTS, UK Companies House + London Gazette).",
+  "version": "0.2.3",
+  "description": "MCP server for MetricGrid v0.2 public-record B2B data pipelines on Apify (SEC Form D, SAM.gov + USAspending, EU TED + UK FTS, UK Companies House + London Gazette).",
   "mcpName": "io.github.metricgrid/metricgrid-mcp",
   "license": "MIT",
   "type": "module",
@@ -42,8 +42,6 @@
     "kyb",
     "govcon",
     "public-records",
-    "fmcsa",
-    "motus",
     "sec-form-d",
     "sam-gov",
     "usaspending",

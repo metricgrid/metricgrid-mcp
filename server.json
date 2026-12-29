@@ -2,18 +2,18 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.metricgrid/metricgrid-mcp",
   "title": "MetricGrid Public-Record B2B Data",
-  "description": "Public-record B2B data for AI agents: FMCSA, SEC Form D, SAM.gov, EU/UK tenders & Companies House.",
+  "description": "Public-record B2B data for AI agents: SEC Form D, SAM.gov, EU/UK tenders & UK Companies House.",
   "websiteUrl": "https://metricgrid.github.io/",
   "repository": {
     "url": "https://github.com/metricgrid/metricgrid-mcp",
     "source": "github"
   },
-  "version": "0.2.2",
+  "version": "0.2.3",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@metricgrid/mcp-server",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "transport": {
         "type": "stdio"
       },
