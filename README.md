@@ -8,6 +8,8 @@
 [![metricgrid-mcp MCP server](https://glama.ai/mcp/servers/metricgrid/metricgrid-mcp/badge)](https://glama.ai/mcp/servers/metricgrid/metricgrid-mcp)
 
 [![npm version](https://img.shields.io/npm/v/@metricgrid/mcp-server?color=0f766e)](https://www.npmjs.com/package/@metricgrid/mcp-server) [![npm downloads](https://img.shields.io/npm/dm/@metricgrid/mcp-server?color=0f766e)](https://www.npmjs.com/package/@metricgrid/mcp-server) [![CI](https://github.com/metricgrid/metricgrid-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/metricgrid/metricgrid-mcp/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/License-MIT-0f766e) ![Pay-Per-Event](https://img.shields.io/badge/Apify_Actors-$2.50–$3.00%2F1k-111827) ![Zero Gov API Keys](https://img.shields.io/badge/Gov_API_Keys-None_Required-0369a1)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-metricgrid-metricgrid-mcp-e60949c8/badge.svg)](https://www.tensorblock.co/mcp/servers/github-metricgrid-metricgrid-mcp-e60949c8)
+
 
 **MCP server and MIT Agent Skill Packs for MetricGrid v0.2 public-record B2B data pipelines on Apify.**
 
