@@ -1,12 +1,26 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { METRICGRID_TOOLS } from "./actors.js";
-import { runMetricGridActor, type ApifyClientOptions } from "./apify-client.js";
+import { runConsoleUrl, runMetricGridActor, type ApifyClientOptions } from "./apify-client.js";
+import { VERSION } from "./cli.js";
+
+/** Renders a tool call for a prompt as `Call tool with name=value, ...`. */
+function callText(toolName: string, args: Record<string, unknown>): string {
+  const params = Object.entries(args).map(([name, value]) => `${name}=${JSON.stringify(value)}`);
+  return `Call ${toolName} with ${params.join(", ")}.`;
+}
+
+function ukLookupArgs(query: string): Record<string, string> {
+  const q = query.trim();
+  if (/^\d{1,8}$/.test(q)) return { companyNumber: q.padStart(8, "0") };
+  if (/^[A-Za-z]{2}\d{6}$/.test(q)) return { companyNumber: q.toUpperCase() };
+  return { searchQuery: q };
+}
 
 export function createMetricGridServer(clientOptions: ApifyClientOptions = {}): McpServer {
   const server = new McpServer({
     name: "metricgrid-mcp",
-    version: "0.2.3",
+    version: VERSION,
   });
 
   // 1. Tools (4 live v0.2 Actors)
@@ -15,32 +29,59 @@ export function createMetricGridServer(clientOptions: ApifyClientOptions = {}): 
       tool.toolName,
       tool.description,
       tool.inputShape,
-      async (args) => {
+      async (args, extra) => {
         try {
+          const progressToken = extra._meta?.progressToken;
+          let lastProgress = -1;
           const result = await runMetricGridActor(
             tool.actorId,
             tool.actorSlug,
             args as Record<string, unknown>,
-            clientOptions
+            clientOptions,
+            {
+              signal: extra.signal,
+              onProgress:
+                progressToken === undefined
+                  ? undefined
+                  : (elapsedMs, totalMs, message) => {
+                      lastProgress = Math.max(elapsedMs, lastProgress + 1);
+                      extra
+                        .sendNotification({
+                          method: "notifications/progress",
+                          params: { progressToken, progress: lastProgress, total: totalMs, message },
+                        })
+                        .catch(() => {});
+                    },
+            }
           );
 
-          const summary = result.noChanges
+          const items = result.noChanges ? [] : result.items;
+          const base = {
+            actor: tool.actorSlug,
+            pricePer1k: tool.pricePer1k,
+            runId: result.runId,
+            datasetId: result.datasetId,
+            ...(result.statusMessage ? { statusMessage: result.statusMessage } : {}),
+          };
+          const summary = result.partial
             ? {
-                actor: tool.actorSlug,
-                pricePer1k: tool.pricePer1k,
-                status: "no_changes",
-                count: 0,
-                items: [],
+                ...base,
+                status: "partial",
+                runStatus: result.runStatus,
+                runUrl: runConsoleUrl(result.runId),
+                message: `${result.partialReason}. ${["FAILED", "TIMED-OUT", "ABORTED"].includes(result.runStatus) ? "The run has stopped" : "The run could not be confirmed stopped and will end at its own time limit"}; these are the ${items.length} rows it saved. For more, retry with a lower maxItems or narrower filters, or raise METRICGRID_TIMEOUT_MS if your MCP client allows longer calls.`,
+                count: items.length,
+                items,
               }
             : {
-                actor: tool.actorSlug,
-                pricePer1k: tool.pricePer1k,
-                status: "ok",
-                count: result.items.length,
-                items: result.items,
+                ...base,
+                status: result.noChanges ? "no_changes" : "ok",
+                count: items.length,
+                items,
               };
 
           return {
+            ...(result.partial && items.length === 0 ? { isError: true } : {}),
             content: [
               {
                 type: "text",
@@ -112,7 +153,7 @@ export function createMetricGridServer(clientOptions: ApifyClientOptions = {}): 
           role: "user",
           content: {
             type: "text",
-            text: `Call lookup_uk_company for "${query}" with includeOfficersAndPsc=true and includeGazetteInsolvency=true. Return company status, active directors, persons with significant control (PSCs), and any London Gazette insolvency notices.`,
+            text: `${callText("lookup_uk_company", { ...ukLookupArgs(query), includeOfficers: true, includePsc: true, includeGazetteInsolvency: true })} Return company status, active directors, persons with significant control (PSCs), and any London Gazette insolvency notices.`,
           },
         },
       ],
@@ -132,7 +173,7 @@ export function createMetricGridServer(clientOptions: ApifyClientOptions = {}): 
           role: "user",
           content: {
             type: "text",
-            text: `Call search_sec_form_d with excludePooledFunds=true, maxItems=20${state ? `, state="${state}"` : ""}${minAmountUsd ? `, minOfferingAmount=${Number(minAmountUsd) || 1000000}` : ""}. Present a clean table of net-new operating startups, amount sold, industry group, and executive contacts.`,
+            text: `${callText("search_sec_form_d", { excludePooledFunds: true, maxItems: 20, ...(state ? { state } : {}), ...(minAmountUsd ? { minOfferingAmount: Math.max(0, Math.round(Number(minAmountUsd) || 1000000)) } : {}) })} Present a clean table of net-new operating startups, amount sold, industry group, and executive contacts.`,
           },
         },
       ],
@@ -149,7 +190,7 @@ export function createMetricGridServer(clientOptions: ApifyClientOptions = {}): 
           role: "user",
           content: {
             type: "text",
-            text: `Call search_sam_gov with keyword="${keyword}", includePastAwards=true, and maxItems=15. Summarize top open opportunities, response deadlines, set-aside type, agency, and the NAICS market award history.`,
+            text: `${callText("search_sam_gov", { keywords: keyword, noticeTypes: ["solicitation", "combined", "presolicitation", "sources-sought"], includePastAwards: true, maxItems: 15 })} Summarize top open opportunities, response deadlines, set-aside type, agency, and the NAICS market award history.`,
           },
         },
       ],
@@ -166,7 +207,7 @@ export function createMetricGridServer(clientOptions: ApifyClientOptions = {}): 
           role: "user",
           content: {
             type: "text",
-            text: `Call search_eu_uk_tenders with keyword="${keyword}" and maxItems=15. Summarize buyer country, estimated value, submission deadline, CPV codes, and direct notice links.`,
+            text: `${callText("search_eu_uk_tenders", { keywords: keyword, maxItems: 15 })} Summarize buyer country, estimated value, submission deadline, CPV codes, and direct notice links.`,
           },
         },
       ],

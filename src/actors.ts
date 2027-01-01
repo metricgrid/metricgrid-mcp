@@ -29,6 +29,7 @@ export const samGovInputShape = {
   postedFrom: z.string().optional().describe("Inclusive posted start date, YYYY-MM-DD (applied to the UTC calendar day)."),
   postedTo: z.string().optional().describe("Inclusive posted end date, YYYY-MM-DD (applied to the UTC calendar day)."),
   activeOnly: z.boolean().optional().describe("When true (default), returns active notices only."),
+  includeClosedNotices: z.boolean().optional().describe("Off by default: only notices still open for response are returned (award notices, justifications and notices past their response deadline are left out). Set true to include them."),
   solicitationNumber: z.string().optional().describe("Exact solicitation number for a single-row lookup (overrides keywords)."),
   maxItems: z.number().int().min(1).max(2000).optional().describe("Hard cap on returned opportunities (default 100, max 2000)."),
   pscCodes: z.array(z.string()).optional().describe("Optional product/service codes (e.g., ['S222'])."),

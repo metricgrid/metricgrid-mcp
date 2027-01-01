@@ -1,6 +1,6 @@
 {
   "name": "@metricgrid/mcp-server",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "MCP server for MetricGrid v0.2 public-record B2B data pipelines on Apify (SEC Form D, SAM.gov + USAspending, EU TED + UK FTS, UK Companies House + London Gazette).",
   "mcpName": "io.github.metricgrid/metricgrid-mcp",
   "license": "MIT",
